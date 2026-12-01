@@ -1,0 +1,15 @@
+{
+  "name": "vercel-node-proxy",
+  "version": "2.0.0",
+  "description": "VLESS over WebSocket proxy for Vercel",
+  "main": "api/index.js",
+  "scripts": {
+    "start": "node api/index.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

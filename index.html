@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TerraPulse Labs — Environmental Data, Made Actionable</title>
+<meta name="description" content="TerraPulse Labs builds sensor networks and analytics software that help cities, farms and industries understand their environment in real time.">
+<style>
+  :root{
+    --ink:#14201c; --muted:#5a6b64; --line:#e3eae6;
+    --brand:#0e7a5f; --brand-dark:#0a5c48; --accent:#e8a33d;
+    --bg:#ffffff; --bg-soft:#f4f8f6; --card:#ffffff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  a{color:var(--brand);text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  /* header */
+  header{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--ink)}
+  .logo svg{display:block}
+  .nav-links{display:flex;gap:28px;font-size:15px}
+  .nav-links a{color:var(--ink)}
+  .nav-links a:hover{color:var(--brand)}
+  .nav-cta{background:var(--brand);color:#fff;padding:9px 18px;border-radius:8px;font-size:14px;font-weight:600}
+  .nav-cta:hover{background:var(--brand-dark);color:#fff}
+  @media(max-width:760px){.nav-links{display:none}}
+  /* hero */
+  .hero{background:linear-gradient(160deg,#0b3d2f 0%,#0e7a5f 58%,#3d9a78 100%);color:#fff;padding:96px 0 88px}
+  .hero h1{font-size:44px;line-height:1.15;font-weight:800;max-width:640px;letter-spacing:-.5px}
+  .hero p{margin-top:20px;font-size:18px;color:#d7ece4;max-width:560px}
+  .hero-actions{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:13px 26px;border-radius:9px;font-weight:600;font-size:15px}
+  .btn-light{background:#fff;color:var(--brand-dark)}
+  .btn-ghost{border:1px solid rgba(255,255,255,.55);color:#fff}
+  .hero-stats{margin-top:56px;display:flex;gap:48px;flex-wrap:wrap}
+  .hero-stats .num{font-size:30px;font-weight:800}
+  .hero-stats .lbl{font-size:13px;color:#c4ded2;text-transform:uppercase;letter-spacing:.06em}
+  @media(max-width:760px){.hero h1{font-size:32px}.hero{padding:64px 0}}
+  /* sections */
+  section{padding:84px 0}
+  section.soft{background:var(--bg-soft)}
+  .kicker{color:var(--brand);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.12em}
+  h2{font-size:32px;font-weight:800;letter-spacing:-.4px;margin:10px 0 14px}
+  .lead{color:var(--muted);font-size:17px;max-width:680px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+  @media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:600px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px}
+  .card .icon{width:44px;height:44px;border-radius:11px;background:#e6f3ee;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+  .card h3{font-size:18px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:15px}
+  /* solutions */
+  .sol{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:44px}
+  @media(max-width:800px){.sol{grid-template-columns:1fr}}
+  .sol-item{border:1px solid var(--line);border-radius:14px;padding:30px;background:#fff}
+  .sol-item h3{font-size:19px;margin-bottom:8px}
+  .sol-item p{color:var(--muted);font-size:15px}
+  .sol-item ul{margin:14px 0 0 18px;color:var(--muted);font-size:15px}
+  /* quote */
+  .quote{max-width:760px;margin:0 auto;text-align:center}
+  .quote p{font-size:22px;line-height:1.55;font-weight:600}
+  .quote .who{margin-top:18px;color:var(--muted);font-size:15px}
+  /* about / contact */
+  .two{display:grid;grid-template-columns:1.2fr .8fr;gap:48px}
+  @media(max-width:800px){.two{grid-template-columns:1fr}}
+  .contact-box{border:1px solid var(--line);border-radius:14px;padding:28px;background:#fff}
+  .contact-box h3{margin-bottom:12px}
+  .contact-box p{color:var(--muted);font-size:15px;margin-bottom:6px}
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:44px 0;color:var(--muted);font-size:14px}
+  .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .foot a{color:var(--muted);margin-right:18px}
+  .foot a:hover{color:var(--brand)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="TerraPulse Labs home">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <circle cx="16" cy="16" r="14" stroke="#0e7a5f" stroke-width="2.4"/>
+        <path d="M7 19c3-1 4-6 9-6 3.4 0 4.4 2.2 9 1" stroke="#0e7a5f" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="16" cy="11" r="2.2" fill="#e8a33d"/>
+      </svg>
+      TerraPulse&nbsp;Labs
+    </a>
+    <nav class="nav-links">
+      <a href="#platform">Platform</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#customers">Customers</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="#contact">Book a demo</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap">
+      <h1>Environmental data, made actionable.</h1>
+      <p>TerraPulse deploys rugged sensor networks and turns raw air, water and soil readings into decisions — for cities that breathe easier, farms that waste less, and industries that stay compliant.</p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="#platform">Explore the platform</a>
+        <a class="btn btn-ghost" href="#solutions">See solutions</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="num">12,400+</div><div class="lbl">Sensors deployed</div></div>
+        <div><div class="num">38</div><div class="lbl">Cities covered</div></div>
+        <div><div class="num">99.95%</div><div class="lbl">Platform uptime</div></div>
+        <div><div class="num">1.2B</div><div class="lbl">Readings per month</div></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="platform">
+    <div class="wrap">
+      <div class="kicker">Platform</div>
+      <h2>From sensor to decision in seconds</h2>
+      <p class="lead">One pipeline for collection, calibration and insight. No spreadsheets, no stale exports — just live environmental intelligence your team can trust.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0e7a5f" stroke-width="2" stroke-linecap="round"><path d="M4 17a8 8 0 0 1 16 0"/><path d="M7.5 13.5a5 5 0 0 1 9 0"/><circle cx="12" cy="10" r="1.4" fill="#0e7a5f"/><path d="M12 21v-3"/></svg></div>
+          <h3>Sensor Mesh</h3>
+          <p>Solar-powered, IP67-rated nodes for PM2.5, NO₂, temperature, humidity, noise and water quality. Deploy in an afternoon, run for five years.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0e7a5f" stroke-width="2" stroke-linecap="round"><path d="M4 19V9m5.5 10V5M15 19v-8m5 8V7"/></svg></div>
+          <h3>Live Analytics</h3>
+          <p>Streaming dashboards, anomaly alerts and forecasting models that flag a pollution event before it becomes a headline.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0e7a5f" stroke-width="2" stroke-linecap="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Compliance Reports</h3>
+          <p>Audit-ready exports aligned with EPA, EEA and local reporting frameworks. Calibration certificates attached automatically.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0e7a5f" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9z"/></svg></div>
+          <h3>Open API</h3>
+          <p>REST and WebSocket APIs with generous rate limits. Pipe readings into your GIS, your data warehouse, or your own models.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0e7a5f" stroke-width="2" stroke-linecap="round"><path d="M12 21c-4-3.5-7-6.6-7-10a7 7 0 0 1 14 0c0 3.4-3 6.5-7 10z"/><circle cx="12" cy="11" r="2.6"/></svg></div>
+          <h3>Hyperlocal Maps</h3>
+          <p>Street-level resolution down to 100 metres. See how air quality changes from one block to the next, hour by hour.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0e7a5f" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg></div>
+          <h3>Self-Healing Network</h3>
+          <p>Nodes reroute around outages and recalibrate against reference stations automatically. Your data stays complete, even in storms.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="solutions" class="soft">
+    <div class="wrap">
+      <div class="kicker">Solutions</div>
+      <h2>Built for the field, not just the dashboard</h2>
+      <div class="sol">
+        <div class="sol-item">
+          <h3>🏙️ Smart Cities</h3>
+          <p>Give planners and residents a shared, trustworthy picture of the city's air.</p>
+          <ul>
+            <li>Neighbourhood-level AQI publishing</li>
+            <li>Traffic and construction impact studies</li>
+            <li>School and hospital exposure alerts</li>
+          </ul>
+        </div>
+        <div class="sol-item">
+          <h3>🌾 Agriculture</h3>
+          <p>Soil moisture, micro-climate and water quality sensing for precision irrigation.</p>
+          <ul>
+            <li>Up to 30% irrigation water savings</li>
+            <li>Frost and heat-stress early warnings</li>
+            <li>Per-block yield correlation reports</li>
+          </ul>
+        </div>
+        <div class="sol-item">
+          <h3>🏭 Industry &amp; ESG</h3>
+          <p>Fence-line monitoring that keeps operations compliant and communities informed.</p>
+          <ul>
+            <li>Continuous emissions and dust tracking</li>
+            <li>Automated regulator submissions</li>
+            <li>Public transparency portals</li>
+          </ul>
+        </div>
+        <div class="sol-item">
+          <h3>🔬 Research</h3>
+          <p>Reference-grade datasets for universities and public-health studies.</p>
+          <ul>
+            <li>Co-location and calibration services</li>
+            <li>Historical archives back to 2019</li>
+            <li>Study design consultation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="customers">
+    <div class="wrap">
+      <div class="quote">
+        <p>“TerraPulse paid for itself in one season. We cut irrigation by a quarter and finally had the data to prove our water stewardship to buyers.”</p>
+        <div class="who">— Operations Director, 4,000-hectare vineyard group, Mendoza</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="soft">
+    <div class="wrap two">
+      <div>
+        <div class="kicker">About</div>
+        <h2>A small team with muddy boots</h2>
+        <p class="lead">TerraPulse Labs was founded in 2019 by atmospheric scientists and embedded-systems engineers who kept meeting in the same muddy fields. Today we are 46 people across three offices, united by a simple belief: you cannot manage what you do not measure.</p>
+        <p class="lead" style="margin-top:14px">We design our hardware in-house, publish our calibration methods openly, and donate 1% of revenue to community air-monitoring projects.</p>
+      </div>
+      <div class="contact-box" id="contact">
+        <h3>Talk to us</h3>
+        <p><strong>Email</strong><br>hello@terrapulse.example</p>
+        <p><strong>Sales</strong><br>sales@terrapulse.example</p>
+        <p><strong>Offices</strong><br>Freiburg · Portland · Adelaide</p>
+        <p style="margin-top:14px">Response within one business day, usually faster.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="y">2026</span> TerraPulse Labs. All rights reserved.</div>
+    <div>
+      <a href="#platform">Platform</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
